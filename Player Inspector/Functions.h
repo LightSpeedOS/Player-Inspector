@@ -1,0 +1,74 @@
+#pragma once
+#include "Includes.h"
+
+static vector<string> availableNames = // using static so the vector isnt recreated every time return name is called, that would lead to dupes. EDIT: no longed in a function
+{
+	"John",
+	"Max",
+	"Steve",
+	"Kate",
+	"Ana",
+	"Olivia",
+	"Mo",
+	"Noah",
+	"Luca",
+	"Jamaal",
+};
+
+int returnNumber(int min, int max)
+{
+	random_device rd;
+	mt19937 gen(rd());
+	uniform_int_distribution<> dis(min, max);
+
+	return dis(gen);
+}
+
+string returnName()
+{
+	if (availableNames.empty())
+	{
+		return ""; // return "" so we can check if the name is empty, EDIT: not sure if this is needed since im just looping 10 times for everyone
+	}
+
+	const int number = returnNumber(0, availableNames.size() - 1); // vector starts from 0, when u call vector.size() it stars from 1, thats why im doing -1
+	const string name = availableNames[number];            // cosnt as i will not reassign the name onece it has been assigned.
+
+	availableNames.erase(availableNames.begin() + number); // removing the used name from the vector.
+
+	return name; // returning the chosen name
+}
+
+void printMenu()
+{
+	clear();
+	
+	cout << "========== PLAYER INSPECTOR ==========" << endl;
+	space();
+
+	cout << "[1] Display all players" << endl;
+	cout << "[2] Search for a player" << endl;
+	cout << "[3] Compare two players" << endl;
+	cout << "[4] Edit player health" << endl;
+	cout << "[5] Display strongest player" << endl;
+	cout << "[6] Exit" << endl;
+	space();
+
+	cout << "> ";
+}
+
+string printTeam(const Player& p)
+{
+	switch (p.getTeam())
+	{
+	case Team::Rebels:
+		return "Rebels";
+
+	case Team::Thunder:
+		return "Thunder";
+
+	default:
+		return "Unknown";
+	}
+}
+
