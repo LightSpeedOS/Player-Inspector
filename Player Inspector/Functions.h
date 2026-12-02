@@ -72,3 +72,22 @@ string printTeam(const Player& p)
 	}
 }
 
+string getStatWinner(const Player* pPlayerA, const Player* pPlayerB, const auto statA, const auto statB, int& scoreA, int& scoreB)
+{
+	const string nameA = pPlayerA->getName();
+	const string nameB = pPlayerB->getName();
+
+	string winner = (statA == statB) ? "draw" : (statA > statB) ? nameA : nameB;
+
+	if (statA > statB)
+	{
+		scoreA++;
+	}
+	else if (statB > statA)
+	{
+		scoreB++;
+	}
+
+	return winner;
+ }
+

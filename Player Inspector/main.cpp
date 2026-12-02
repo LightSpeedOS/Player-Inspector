@@ -29,7 +29,7 @@ int main()
 			break;
 
 		case CompareOpt:
-
+			comparePlayers(players);
 			break;
 
 		case EditOpt:

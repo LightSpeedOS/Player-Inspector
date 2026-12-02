@@ -109,18 +109,102 @@ void searchPlayers(vector<Player>& players)
 	getKey();
 }
 
-void comparePlayers(vector<Player>& players)
+void invalidCheck(Player& player1, Player*& player2, vector<Player>& players)
 {
-	int slot1 = returnNumber(0, static_cast<int>(players.size() - 1));
-	int slot2 = returnNumber(0, static_cast<int>(players.size() - 1));
+	int slot2 = 0;
 
-	if (slot1 == slot2)
+	if (&player1 == player2 || player1.getTeam() == player2->getTeam())
 	{
 		do
 		{
-
 			slot2 = returnNumber(0, static_cast<int>(players.size() - 1));
 
-		} while (slot1 == slot2);
+			player2 = &players[slot2];
+
+		} while (&player1 == player2 || player1.getTeam() == player2->getTeam());
 	}
+}
+
+pair<const Player*, const Player*> selectPlayers(vector<Player>& players)
+{
+	const int slot1 = returnNumber(0, static_cast<int>(players.size() - 1));
+	const int slot2 = returnNumber(0, static_cast<int>(players.size() - 1));
+
+	Player* pPlayer2 = &players[slot2];
+
+	invalidCheck(players[slot1], pPlayer2, players);
+
+	 const Player* player1 = &players[slot1];
+	 const Player* player2 = pPlayer2;
+
+	return { player1, player2 };
+}
+
+void comparePlayers(vector<Player>& players)
+{
+	const auto pPlayer = selectPlayers(players);
+	int scoreA = 0;
+	int scoreB = 0;
+
+	cout << "================ PLAYER COMPARISON =================" << endl;
+	space();
+
+	cout << left
+		<< setw(23) << pPlayer.first->getName()
+		<< setw(6) << "VS"
+		<< setw(23) << pPlayer.second->getName()
+		<< endl;
+
+	cout << setw(23) << printTeam(*pPlayer.first)
+		<< setw(6) << ""
+		<< setw(23) << printTeam(*pPlayer.second)
+		<< endl;
+
+	space();
+
+	cout << string(52, '-') << endl;
+
+	cout << setw(16) << "STAT"
+		<< setw(12) << pPlayer.first->getName()
+		<< setw(12) << pPlayer.second->getName()
+		<< setw(12) << "Winner"
+		<< endl;
+
+	cout << string(52, '-') << endl;
+
+	cout << setw(16) << "Health"
+		<< setw(12) << pPlayer.first->getHealth()
+		<< setw(12) << pPlayer.second->getHealth()
+		<< setw(12) << getStatWinner(pPlayer.first, pPlayer.second, pPlayer.first->getHealth(), pPlayer.second->getHealth(), scoreA, scoreB)
+		<< endl;
+
+	cout << setw(16) << "Armor"
+		<< setw(12) << pPlayer.first->getArmor()
+		<< setw(12) << pPlayer.second->getArmor()
+		<< setw(12) << getStatWinner(pPlayer.first, pPlayer.second, pPlayer.first->getArmor(), pPlayer.second->getArmor(), scoreA, scoreB)
+		<< endl;
+
+	cout << setw(16) << "Damage"
+		<< setw(12) << pPlayer.first->getDamage()
+		<< setw(12) << pPlayer.second->getDamage()
+		<< setw(12) << getStatWinner(pPlayer.first, pPlayer.second, pPlayer.first->getDamage(), pPlayer.second->getDamage(), scoreA, scoreB)
+		<< endl;
+
+	cout << string(52, '-') << endl;
+
+	cout << setw(16) << "Score"
+		<< setw(12) << scoreA
+		<< setw(12) << scoreB
+		<< endl;
+
+	space();
+
+	cout << setw(16) << "OVERALL WINNER: "
+		<< ((scoreA > scoreB) ? pPlayer.first->getName() : pPlayer.second->getName())
+		<< endl;
+
+	cout << string(52, '=') << endl;
+
+	space();
+	getKey();
 }
