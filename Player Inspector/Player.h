@@ -70,43 +70,46 @@ void displayAll(const vector<Player>& players)
 	getKey();
 }
 
-void searchPlayers(vector<Player>& players)
+string nameSearch()
 {
 	clear();
-
-	cout << "Enter Name: ";
 	string name;
+
+	cout << "Name: ";
 	cin >> name;
 
-	if (name.empty())
-	{
-		clear();
-		cout << "[!] Error, Field cannot be empty" << endl;
-		pause();
-		return;
-	}
+	return name;
+}
 
-	Player* found = nullptr;
-
+Player* findPlayer(vector<Player>& players, const string& name)
+{
 	for (Player& p : players)
 	{
 		if (p.getName() == name)
 		{
-			found = &p;
+			return &p;
 		}
 	}
+	return nullptr;
+}
+
+void printPlayer(vector<Player>& players)
+{
+	clear();
+
+	Player* found = findPlayer(players, nameSearch());
 
 	if (found == nullptr)
 	{
-		space();
-		cout << "Debug: None" << endl;
-		getKey();
+		cout << "[!] Failed to locate player" << endl;
+		pause();
 		return;
 	}
 
-	cout << "Found: " << found->getName() << " | Health: " << found->getHealth() << endl;
-	found = nullptr;
-	getKey();
+	cout << "[+] Found -> " << found->getName() << endl;
+	space();
+
+	printStats(found);
 }
 
 void invalidCheck(Player& player1, Player*& player2, vector<Player>& players)
@@ -145,6 +148,8 @@ void comparePlayers(vector<Player>& players)
 	const auto pPlayer = selectPlayers(players);
 	int scoreA = 0;
 	int scoreB = 0;
+
+	clear();
 
 	cout << "================ PLAYER COMPARISON =================" << endl;
 	space();
@@ -207,4 +212,31 @@ void comparePlayers(vector<Player>& players)
 
 	space();
 	getKey();
+}
+
+void editPlayer(vector<Player>& players)
+{
+	Player* player = findPlayer(players, nameSearch());
+	const int healthBefore = player->getHealth();
+	int health = player->getHealth();
+
+	clear();
+
+	if (player == nullptr)
+	{
+		cout << "[!] Error, player not found" << endl;
+		pause();
+		return;
+	}
+
+	cout << "What would you like to set " << player->getName() << "'s health to?" << endl;
+	cout << "Health: ";
+	cin >> health;
+
+	handleHealth(player, health);
+	const int healthLoss = healthBefore - health;
+
+	space();
+	cout << "[+] Successfully set Health to " << healthBefore << " -> " << health << endl; // not done 
+
 }

@@ -91,3 +91,34 @@ string getStatWinner(const Player* pPlayerA, const Player* pPlayerB, const auto 
 	return winner;
  }
 
+const char* getStatColor(const int variable, const int threshold, const char* color1, const char* color2)
+{
+	return ((variable >= threshold) ? color1 : color2);
+}
+
+void printStats(const Player* p)
+{
+	cout << "Name: " << p->getName() << endl;
+	cout << "Health: " << getStatColor(p->getHealth(), 50, green, red) << p->getHealth() << reset << endl;
+	cout << "Armor: " << getStatColor(p->getArmor(), 20, blue, grey) << p->getArmor() << reset << endl;
+	cout << "Damage: " << p->getDamage() << endl;
+	
+	getKey();
+}
+
+void handleHealth(Player* p, const int& health)
+{
+	if (input())
+	{
+		return;
+	}
+
+	if (health > 100 || health < 0)
+	{
+		p->setHealth(100);
+		return;
+	}
+
+	p->setHealth(health);
+}
+

@@ -25,7 +25,7 @@ int main()
 			break;
 
 		case SearchOpt:
-			searchPlayers(players);
+			printPlayer(players);
 			break;
 
 		case CompareOpt:

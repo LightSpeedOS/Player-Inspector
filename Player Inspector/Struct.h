@@ -61,4 +61,9 @@ public:
 	{
 		return damage;
 	}
+
+	void setHealth(int h)
+	{
+		health -= h;
+	}
 };

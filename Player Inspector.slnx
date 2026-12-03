@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Player Inspector/Player Inspector.vcxproj" />
+  <Project Path="Player Inspector/Player Inspector.vcxproj" Id="3e762ffb-50ad-4c03-99eb-d85b04d799bb" />
 </Solution>
