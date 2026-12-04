@@ -33,11 +33,11 @@ int main()
 			break;
 
 		case EditOpt:
-
+			editPlayer(players);
 			break;
 
 		case StrongestOpt:
-
+			printStrongest(players);
 			break;
 
 		case Exit:

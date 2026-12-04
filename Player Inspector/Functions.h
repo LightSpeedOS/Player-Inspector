@@ -108,10 +108,6 @@ void printStats(const Player* p)
 
 void handleHealth(Player* p, const int& health)
 {
-	if (input())
-	{
-		return;
-	}
 
 	if (health > 100 || health < 0)
 	{
@@ -120,5 +116,32 @@ void handleHealth(Player* p, const int& health)
 	}
 
 	p->setHealth(health);
+}
+
+int healthInput(const Player* player)
+{
+
+	int health = 0;
+
+	cout << "What would you like to set " << player->getName() << "'s health to?" << endl;
+	cout << "Health: ";
+	cin >> health;
+
+	return health;
+}
+
+void printHealthChange(const int& healthBefore, const int& health, const int& healthLoss)
+{
+	space();
+	if (health > healthBefore)
+	{
+		cout << "[+] Successfully set Health to " << healthBefore << " -> " << health << " (" << green << "+" << healthLoss << reset << ")" << endl;
+	}
+
+	else if (healthBefore > health)
+	{
+		cout << "[+] Successfully set Health to " << healthBefore << " -> " << health << " (" << red << healthLoss << reset << ")" << endl;
+	}
+	getKey();
 }
 

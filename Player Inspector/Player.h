@@ -217,11 +217,8 @@ void comparePlayers(vector<Player>& players)
 void editPlayer(vector<Player>& players)
 {
 	Player* player = findPlayer(players, nameSearch());
-	const int healthBefore = player->getHealth();
-	int health = player->getHealth();
 
 	clear();
-
 	if (player == nullptr)
 	{
 		cout << "[!] Error, player not found" << endl;
@@ -229,14 +226,60 @@ void editPlayer(vector<Player>& players)
 		return;
 	}
 
-	cout << "What would you like to set " << player->getName() << "'s health to?" << endl;
-	cout << "Health: ";
-	cin >> health;
+	const int healthBefore = player->getHealth();
+	int health = player->getHealth();
+
+	health = healthInput(player);
+	const int healthLoss = health - healthBefore;
 
 	handleHealth(player, health);
-	const int healthLoss = healthBefore - health;
+
+	printHealthChange(healthBefore, health, healthLoss);
+
+}
+
+Player* findStrongest(vector<Player>& players)
+{
+
+	int maxDamage = INT_MIN;
+	Player* strongest = nullptr;
+
+	for (Player& p : players)
+	{
+		if (p.getDamage() > maxDamage)
+		{
+			maxDamage = p.getDamage();
+			strongest = &p;
+		}
+	}
+	return strongest;
+}
+
+void printStrongest(vector<Player>& players)
+{
+	clear();
+
+	const Player* strongest = findStrongest(players);
+
+	if (strongest == nullptr)
+	{
+		cout << "[!] No players found" << endl;
+		getKey();
+		return;
+	}
+
+	cout << "========== STRONGEST PLAYER ==========" << endl;
+	space();
+
+	cout << "Name:   " << strongest->getName() << endl;
+	cout << "Team:   " << printTeam(*strongest) << endl;
+	cout << "Health: " << strongest->getHealth() << endl;
+	cout << "Armor:  " << strongest->getArmor() << endl;
+	cout << "Damage: " << green << strongest->getDamage() << reset << endl;
 
 	space();
-	cout << "[+] Successfully set Health to " << healthBefore << " -> " << health << endl; // not done 
+	cout << "======================================" << endl;
+	space();
 
+	getKey();
 }

@@ -64,6 +64,6 @@ public:
 
 	void setHealth(int h)
 	{
-		health -= h;
+		health = h;
 	}
 };
