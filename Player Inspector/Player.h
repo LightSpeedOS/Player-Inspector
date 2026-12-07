@@ -205,7 +205,7 @@ void comparePlayers(vector<Player>& players)
 	space();
 
 	cout << setw(16) << "OVERALL WINNER: "
-		<< ((scoreA > scoreB) ? pPlayer.first->getName() : pPlayer.second->getName())
+		<< ((scoreA == scoreB) ? "Draw" : (scoreA > scoreB) ? pPlayer.first->getName() : pPlayer.second->getName())
 		<< endl;
 
 	cout << string(52, '=') << endl;
@@ -219,6 +219,7 @@ void editPlayer(vector<Player>& players)
 	Player* player = findPlayer(players, nameSearch());
 
 	clear();
+
 	if (player == nullptr)
 	{
 		cout << "[!] Error, player not found" << endl;
@@ -227,24 +228,25 @@ void editPlayer(vector<Player>& players)
 	}
 
 	const int healthBefore = player->getHealth();
-	int health = player->getHealth();
 
-	health = healthInput(player);
-	const int healthLoss = health - healthBefore;
+	int health = healthInput(player);
 
 	handleHealth(player, health);
 
-	printHealthChange(healthBefore, health, healthLoss);
+	health = player->getHealth();
 
+	const int healthChange = health - healthBefore;
+
+	printHealthChange(healthBefore, health, healthChange);
 }
 
-Player* findStrongest(vector<Player>& players)
+const Player* findStrongest(const vector<Player>& players)
 {
 
 	int maxDamage = INT_MIN;
-	Player* strongest = nullptr;
+	const Player* strongest = nullptr;
 
-	for (Player& p : players)
+	for (const Player& p : players)
 	{
 		if (p.getDamage() > maxDamage)
 		{
